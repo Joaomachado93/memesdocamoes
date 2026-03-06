@@ -109,11 +109,35 @@
             margin-bottom: 24px;
         }
 
-        .telegram-embed {
+        .telegram-feed {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 8px;
             align-items: center;
+            max-height: 600px;
+            overflow-y: auto;
+            padding: 4px;
+            border: 1px solid #222;
+            border-radius: 12px;
+            scrollbar-width: thin;
+            scrollbar-color: #444 #111;
+        }
+
+        .load-more {
+            margin-top: 12px;
+            padding: 10px 24px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            background: #111;
+            color: #2AABEE;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.15s;
+        }
+
+        .load-more:hover {
+            background: #1a1a1a;
         }
 
         .footer {
@@ -157,13 +181,40 @@
         </div>
 
         <p class="section-title">Canal Telegram</p>
-        <div class="telegram-embed">
-            <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-post="memesdocamoes/500" data-width="100%" data-color="2AABEE" data-dark="1" data-dark-color="2AABEE"></script>
-            <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-post="memesdocamoes/499" data-width="100%" data-color="2AABEE" data-dark="1" data-dark-color="2AABEE"></script>
-            <script async src="https://telegram.org/js/telegram-widget.js?22" data-telegram-post="memesdocamoes/498" data-width="100%" data-color="2AABEE" data-dark="1" data-dark-color="2AABEE"></script>
-        </div>
+        <div class="telegram-feed" id="tg-feed"></div>
+        <button class="load-more" id="load-more">Ver mais posts</button>
+        <a href="https://t.me/s/memesdocamoes" target="_blank" class="load-more" style="display:inline-block;text-decoration:none;margin-top:8px;">Abrir canal completo</a>
 
         <p class="footer">Memes do Camoes &copy; 2026</p>
     </div>
+
+    <script>
+        const feed = document.getElementById('tg-feed');
+        const btn = document.getElementById('load-more');
+        let currentPost = 500;
+        const POSTS_PER_LOAD = 5;
+
+        function loadPosts(count) {
+            for (let i = 0; i < count; i++) {
+                if (currentPost < 4) return;
+                const s = document.createElement('script');
+                s.async = true;
+                s.src = 'https://telegram.org/js/telegram-widget.js?22';
+                s.dataset.telegramPost = 'memesdocamoes/' + currentPost;
+                s.dataset.width = '100%';
+                s.dataset.dark = '1';
+                s.dataset.darkColor = '2AABEE';
+                s.dataset.color = '2AABEE';
+                feed.appendChild(s);
+                currentPost--;
+            }
+        }
+
+        loadPosts(5);
+
+        btn.addEventListener('click', function() {
+            loadPosts(POSTS_PER_LOAD);
+        });
+    </script>
 </body>
 </html>
